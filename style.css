@@ -1,8 +1,8 @@
-:root{color-scheme:light;--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#cbd5e1;--blue:#0ea5e9;--wipe:0%}
-body.is-dark{color-scheme:dark;--card:#131d31;--ink:#f1f5f9;--muted:#a8b6ca;--line:#2b3a55}
+:root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#cbd5e1;--blue:#0ea5e9;--wipe:0%}
+body.is-dark{color-scheme:dark;--card:#111111;--ink:#f8fafc;--muted:#cbd5e1;--line:#262626}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:17px/1.6 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:color .3s ease}
-#scroll-wipe{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(225deg,#070b14 0%,#0b1220 calc(var(--wipe) * 1.15),transparent calc(var(--wipe) * 1.15 + 22%))}
+#scroll-wipe{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(225deg,#000000 0%,#000000 calc(var(--wipe) * 1.15),transparent calc(var(--wipe) * 1.15 + 18%))}
 a{color:inherit}
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px max(24px,calc(50% - 560px));background:var(--card);border-bottom:1px solid var(--line);transition:background-color .3s ease,border-color .3s ease}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;text-decoration:none}
