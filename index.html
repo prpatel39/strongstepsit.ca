@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Managed IT services | Strong Steps IT</title>
 <link rel="icon" href="favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://googleapis.com" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><a class="logo" href="index.html"><svg width="36" height="36" viewBox="0 0 96 96" aria-hidden="true"><path fill="#0ea5e9" d="M32 8H88V28H52V40H88V68H64V88H8V68H44V56H8V32H32Z"/></svg><span>Strong Steps <b>IT</b></span></a><nav><details name="nav"><summary>Services</summary><div><a href="services.html">All services</a><a href="services.html#managed-it-services">Managed IT Services</a><a href="services.html#microsoft-365-digital-workplace">Microsoft 365 &amp; Digital Workplace</a><a href="services.html#network-infrastructure">Network &amp; Infrastructure</a><a href="services.html#cybersecurity-services">Cybersecurity Services</a><a href="services.html#cloud-infrastructure-engineering">Cloud Infrastructure &amp; Engineering</a><a href="services.html#backup-disaster-recovery">Backup &amp; Disaster Recovery</a><a href="services.html#it-hardware-procurement">IT Hardware &amp; Procurement</a><a href="services.html#it-consulting-strategy">IT Consulting &amp; Strategy</a><a href="services.html#business-automation-software">Business Automation &amp; Software</a><a href="services.html#data-analytics-bi">Data Analytics &amp; BI</a><a href="services.html#server-database-enterprise">Server, Database &amp; Enterprise</a><a href="services.html#communications-collaboration">Communications &amp; Collaboration</a></div></details><details name="nav"><summary>Industries</summary><div><a href="industries.html#professional-services">Professional Services</a><a href="industries.html#healthcare-clinics">Healthcare Clinics</a><a href="industries.html#construction-engineering">Construction &amp; Engineering</a><a href="industries.html#retail-hospitality">Retail &amp; Hospitality</a><a href="industries.html#manufacturing">Manufacturing</a><a href="industries.html#non-profits">Non-profits</a></div></details><details name="nav"><summary>Resources</summary><div><a href="evaluation.html">Free IT evaluation</a><a href="resources.html">Common questions</a></div></details><details name="nav"><summary>About</summary><div><a href="about.html">About us</a><a href="book.html">Book a meeting</a></div></details><a href="pricing.html">Pricing</a><a class="btn" href="book.html">Book a meeting</a></nav></header>
-
 <main>
   <section class="hero hero-split">
     <div class="hero-copy">
@@ -22,42 +21,39 @@
       </div>
     </div>
     <div class="hero-globe">
-      <canvas id="cobe-globe" width="840" height="840" aria-label="Rotating dotted world globe"></canvas>
+      <canvas id="cobe-globe" width="800" height="800" aria-label="Rotating dotted world globe"></canvas>
     </div>
   </section>
-
   <section><h2>What we do</h2><div class="grid"><article id="managed-it-services"><h3>Managed IT Services</h3><p>L1–L3 support, helpdesk, patching, remote monitoring and asset management.</p></article><article id="microsoft-365-digital-workplace"><h3>Microsoft 365 &amp; Digital Workplace</h3><p>Exchange, SharePoint, Teams, Entra ID, Intune and migrations.</p></article><article id="network-infrastructure"><h3>Network &amp; Infrastructure</h3><p>LAN/WAN, firewalls, switches, VLANs, Wi-Fi, VPN and cabling.</p></article><article id="cybersecurity-services"><h3>Cybersecurity Services</h3><p>EDR/MDR, SOC partner, MFA, assessments, training and incident response.</p></article><article id="cloud-infrastructure-engineering"><h3>Cloud Infrastructure &amp; Engineering</h3><p>Azure virtual machines, cloud networking, migrations, hybrid cloud and FinOps.</p></article><article id="backup-disaster-recovery"><h3>Backup &amp; Disaster Recovery</h3><p>Microsoft 365, endpoint, server and cloud backups, recovery plans and testing.</p></article></div><p><a href="services.html">See all 12 services</a></p></section>
   <section><h2>How we get started</h2><div class="grid"><article><h3>1. Meet</h3><p>Tell us what is slowing you down.</p></article><article><h3>2. Evaluate</h3><p>We review your IT structure at no cost.</p></article><article><h3>3. Improve</h3><p>You get priorities and we agree on the next steps.</p></article></div></section>
   <section class="band"><h2>Not sure where your IT stands?</h2><p>Get a free evaluation of your IT structure.</p><a class="btn" href="evaluation.html">Request a free evaluation</a></section>
 </main>
-
 <footer><p>© 2026 Strong Steps IT · <a href="mailto:info@strongstepsit.ca">info@strongstepsit.ca</a></p></footer>
-
 <script src="site.js"></script>
 <script type="module">
-  import createGlobe from 'https://skypack.dev';
+  import createGlobe from 'https://esm.sh';
 
-  let phi = 0;
   const canvas = document.getElementById('cobe-globe');
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let phi = 0;
 
   createGlobe(canvas, {
     devicePixelRatio: 2,
-    width: 840,
-    height: 840,
+    width: 800,
+    height: 800,
     phi: 0,
     theta: 0.25,
-    dark: 0,
+    dark: isDark ? 1 : 0,
     diffuse: 1.2,
     mapSamples: 16000,
     mapBrightness: 6,
-    baseColor: [1, 1, 1],
+    baseColor: isDark ? [0.15, 0.22, 0.35] : [1, 1, 1],
     markerColor: [0.055, 0.647, 0.914],
-    glowColor: [0.92, 0.96, 1],
+    glowColor: isDark ? [0.055, 0.647, 0.914] : [0.9, 0.95, 1],
     markers: [
       { location: [46.2382, -63.1311], size: 0.06 },
       { location: [43.6532, -79.3832], size: 0.05 },
-      { location: [49.2827, -123.1207], size: 0.05 },
-      { location: [51.5072, -0.1276], size: 0.04 }
+      { location: [49.2827, -123.1207], size: 0.05 }
     ],
     onRender: (state) => {
       state.phi = phi;
