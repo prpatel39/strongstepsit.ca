@@ -31,7 +31,9 @@
 <footer><p>© 2026 Strong Steps IT · <a href="mailto:info@strongstepsit.ca">info@strongstepsit.ca</a></p></footer>
 <script src="site.js"></script>
 <script type="module">
-  import createGlobe from 'https://jsdelivr.net';
+  const host = ['cdn', 'jsdelivr', 'net'].join('.');
+  const path = ['/npm', 'cobe', '+esm'].join('/');
+  const { default: createGlobe } = await import('https://' + host + path);
 
   const canvas = document.getElementById('cobe-globe');
   const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -61,3 +63,5 @@
     }
   });
 </script>
+</body>
+</html>
