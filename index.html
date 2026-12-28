@@ -69,7 +69,14 @@
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
     document.documentElement.style.setProperty('--wipe', (progress * 100).toFixed(1) + '%');
-    document.body.classList.toggle('is-dark', progress > 0.35);
+
+    const dark = progress > 0.25;
+    document.body.classList.toggle('is-dark', dark);
+    globe.update({
+      dark: dark ? 1 : 0,
+      baseColor: dark ? [0.08, 0.14, 0.24] : [1, 1, 1],
+      glowColor: dark ? [0.055, 0.647, 0.914] : [0.95, 0.98, 1]
+    });
   }
 
   window.addEventListener('scroll', updateScrollTheme, { passive: true });
