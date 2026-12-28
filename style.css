@@ -14,6 +14,11 @@ nav details div{position:absolute;top:calc(100% + 10px);left:0;z-index:5;width:2
 nav details div a{display:block;padding:7px 0;text-decoration:none}
 section{max-width:1168px;margin:auto;padding:48px 24px}
 .hero{padding-top:88px;padding-bottom:64px}
+.hero-split{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hero-copy{flex:1;min-width:280px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hero-globe{flex:0 0 400px;max-width:100%;display:flex;justify-content:center;align-items:center}
+#cobe-globe{width:100%;max-width:400px;height:auto;aspect-ratio:1/1}
 h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.08;letter-spacing:-.03em;max-width:14em}
 h2{margin-bottom:24px;font-size:2rem;line-height:1.2}
 p{color:var(--muted);margin:12px 0}
@@ -31,4 +36,4 @@ label{display:grid;gap:4px;font-weight:600}
 input:not([type=checkbox]),textarea{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
 .faq{border-bottom:1px solid var(--line);padding:16px 0}
 footer{padding:28px 24px;text-align:center;border-top:1px solid var(--line)}
-@media(max-width:760px){header nav{width:100%;gap:14px}nav details{position:static}nav details div{position:static;width:100vw;max-width:100%}}
+@media(max-width:760px){header nav{width:100%;gap:14px}nav details{position:static}nav details div{position:static;width:100vw;max-width:100%}.hero-split{flex-direction:column}.hero-globe{flex:none;width:300px}}
