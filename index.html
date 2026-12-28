@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="scroll-wipe" aria-hidden="true"></div>
 <header><a class="logo" href="index.html"><svg width="36" height="36" viewBox="0 0 96 96" aria-hidden="true"><path fill="#0ea5e9" d="M32 8H88V28H52V40H88V68H64V88H8V68H44V56H8V32H32Z"/></svg><span>Strong Steps <b>IT</b></span></a><nav><details name="nav"><summary>Services</summary><div><a href="services.html">All services</a><a href="services.html#managed-it-services">Managed IT Services</a><a href="services.html#microsoft-365-digital-workplace">Microsoft 365 &amp; Digital Workplace</a><a href="services.html#network-infrastructure">Network &amp; Infrastructure</a><a href="services.html#cybersecurity-services">Cybersecurity Services</a><a href="services.html#cloud-infrastructure-engineering">Cloud Infrastructure &amp; Engineering</a><a href="services.html#backup-disaster-recovery">Backup &amp; Disaster Recovery</a><a href="services.html#it-hardware-procurement">IT Hardware &amp; Procurement</a><a href="services.html#it-consulting-strategy">IT Consulting &amp; Strategy</a><a href="services.html#business-automation-software">Business Automation &amp; Software</a><a href="services.html#data-analytics-bi">Data Analytics &amp; BI</a><a href="services.html#server-database-enterprise">Server, Database &amp; Enterprise</a><a href="services.html#communications-collaboration">Communications &amp; Collaboration</a></div></details><details name="nav"><summary>Industries</summary><div><a href="industries.html#professional-services">Professional Services</a><a href="industries.html#healthcare-clinics">Healthcare Clinics</a><a href="industries.html#construction-engineering">Construction &amp; Engineering</a><a href="industries.html#retail-hospitality">Retail &amp; Hospitality</a><a href="industries.html#manufacturing">Manufacturing</a><a href="industries.html#non-profits">Non-profits</a></div></details><details name="nav"><summary>Resources</summary><div><a href="evaluation.html">Free IT evaluation</a><a href="resources.html">Common questions</a></div></details><details name="nav"><summary>About</summary><div><a href="about.html">About us</a><a href="book.html">Book a meeting</a></div></details><a href="pricing.html">Pricing</a><a class="btn" href="book.html">Book a meeting</a></nav></header>
 <main>
   <section class="hero hero-split">
@@ -36,32 +37,52 @@
   const { default: createGlobe } = await import('https://' + host + path);
 
   const canvas = document.getElementById('cobe-globe');
-  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   let phi = 0;
 
-  createGlobe(canvas, {
+  const globe = createGlobe(canvas, {
     devicePixelRatio: 2,
     width: 800,
     height: 800,
     phi: 0,
     theta: 0.25,
-    dark: isDark ? 1 : 0,
+    dark: 0,
     diffuse: 1.2,
     mapSamples: 16000,
     mapBrightness: 6,
-    baseColor: isDark ? [0.15, 0.22, 0.35] : [1, 1, 1],
+    baseColor: [1, 1, 1],
     markerColor: [0.055, 0.647, 0.914],
-    glowColor: isDark ? [0.055, 0.647, 0.914] : [0.9, 0.95, 1],
+    glowColor: [0.9, 0.95, 1],
     markers: [
       { location: [46.2382, -63.1311], size: 0.06 },
       { location: [43.6532, -79.3832], size: 0.05 },
       { location: [49.2827, -123.1207], size: 0.05 }
-    ],
-    onRender: (state) => {
-      state.phi = phi;
-      phi += 0.004;
-    }
+    ]
   });
+
+  function animate() {
+    phi += 0.005;
+    globe.update({ phi });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  function updateScrollTheme() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    document.documentElement.style.setProperty('--wipe', (progress * 100).toFixed(1) + '%');
+
+    const dark = progress > 0.35;
+    document.body.classList.toggle('is-dark', dark);
+    globe.update({
+      dark: dark ? 1 : 0,
+      baseColor: dark ? [0.15, 0.22, 0.35] : [1, 1, 1],
+      glowColor: dark ? [0.055, 0.647, 0.914] : [0.9, 0.95, 1]
+    });
+  }
+
+  window.addEventListener('scroll', updateScrollTheme, { passive: true });
+  updateScrollTheme();
 </script>
 </body>
 </html>
+
